@@ -1,0 +1,423 @@
+{
+  "project_shape": "frontend",
+  "name": "solo-0118-dot-census",
+  "modules": [
+    {
+      "id": "cells",
+      "path": "src/grid/cells.js",
+      "entry_points": [
+        "samplesOf"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "grid-score",
+      "path": "src/grid/grid-score.js",
+      "entry_points": [
+        "phaseScores"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "layout",
+      "path": "src/grid/layout.js",
+      "entry_points": [
+        "gridSettings",
+        "key",
+        "cellAt"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "phase",
+      "path": "src/grid/phase.js",
+      "entry_points": [
+        "estimatePhase"
+      ],
+      "dependencies": [
+        "src/grid/grid-score.js"
+      ]
+    },
+    {
+      "id": "pgm",
+      "path": "src/image/pgm.js",
+      "entry_points": [
+        "readPgm",
+        "writePgm"
+      ],
+      "dependencies": [
+        "src/image/shape.js"
+      ]
+    },
+    {
+      "id": "scan",
+      "path": "src/image/scan.js",
+      "entry_points": [
+        "scan"
+      ],
+      "dependencies": [
+        "src/image/shape.js"
+      ]
+    },
+    {
+      "id": "shape",
+      "path": "src/image/shape.js",
+      "entry_points": [
+        "imageShape"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "composite",
+      "path": "src/restore/composite.js",
+      "entry_points": [
+        "composite"
+      ],
+      "dependencies": [
+        "src/restore/reconstruct.js",
+        "src/restore/tone-grid.js"
+      ]
+    },
+    {
+      "id": "export",
+      "path": "src/restore/export.js",
+      "entry_points": [
+        "restoredPgm",
+        "maskPgm",
+        "evidenceCsv"
+      ],
+      "dependencies": [
+        "src/image/pgm.js"
+      ]
+    },
+    {
+      "id": "profile",
+      "path": "src/restore/profile.js",
+      "entry_points": [
+        "cellEvidence",
+        "summaries"
+      ],
+      "dependencies": [
+        "src/grid/layout.js"
+      ]
+    },
+    {
+      "id": "reconstruct",
+      "path": "src/restore/reconstruct.js",
+      "entry_points": [
+        "reconstruct"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "restore",
+      "path": "src/restore/restore.js",
+      "entry_points": [
+        "restore"
+      ],
+      "dependencies": [
+        "src/image/scan.js",
+        "src/grid/layout.js",
+        "src/grid/phase.js",
+        "src/grid/cells.js",
+        "src/tone/options.js",
+        "src/tone/coverage.js",
+        "src/tone/confidence.js",
+        "src/tone/calibration.js",
+        "src/tone/tone.js",
+        "src/restore/composite.js",
+        "src/restore/profile.js"
+      ]
+    },
+    {
+      "id": "tone-grid",
+      "path": "src/restore/tone-grid.js",
+      "entry_points": [
+        "toneGrid"
+      ],
+      "dependencies": [
+        "src/grid/cells.js",
+        "src/grid/layout.js"
+      ]
+    },
+    {
+      "id": "calibration",
+      "path": "src/tone/calibration.js",
+      "entry_points": [
+        "calibration"
+      ],
+      "dependencies": [
+        "src/grid/layout.js"
+      ]
+    },
+    {
+      "id": "confidence",
+      "path": "src/tone/confidence.js",
+      "entry_points": [
+        "confidence"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "coverage",
+      "path": "src/tone/coverage.js",
+      "entry_points": [
+        "coverage"
+      ],
+      "dependencies": [
+        "src/tone/paper.js",
+        "src/tone/threshold.js"
+      ]
+    },
+    {
+      "id": "options",
+      "path": "src/tone/options.js",
+      "entry_points": [
+        "toneOptions"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "paper",
+      "path": "src/tone/paper.js",
+      "entry_points": [
+        "referenceLevels"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "threshold",
+      "path": "src/tone/threshold.js",
+      "entry_points": [
+        "inkThreshold"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "tone",
+      "path": "src/tone/tone.js",
+      "entry_points": [
+        "calibratedTone"
+      ],
+      "dependencies": []
+    }
+  ],
+  "workflows": [
+    {
+      "id": "phase",
+      "name": "网格相位估计",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/image/scan.js` 的 scan",
+        "查看 `src/grid/grid-score.js` 的 phaseScores",
+        "查看 `src/grid/phase.js` 的 estimatePhase",
+        "查看 `src/grid/layout.js` 的 gridSettings"
+      ],
+      "module_ids": [
+        "scan",
+        "grid-score",
+        "phase",
+        "layout"
+      ],
+      "success": "从例图解出 x=3、y=5",
+      "failure": "不比对纸白分隔而默认从原图原点取格",
+      "verification": "npm run workflow -- phase"
+    },
+    {
+      "id": "coverage",
+      "name": "实测墨面积",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/grid/cells.js` 的 samplesOf",
+        "查看 `src/tone/paper.js` 的 referenceLevels",
+        "查看 `src/tone/threshold.js` 的 inkThreshold",
+        "查看 `src/tone/coverage.js` 的 coverage"
+      ],
+      "module_ids": [
+        "cells",
+        "paper",
+        "threshold",
+        "coverage"
+      ],
+      "success": "独立像素窗恢复 3/8 墨面积",
+      "failure": "把平均亮度当墨面积",
+      "verification": "npm run workflow -- coverage"
+    },
+    {
+      "id": "calibration",
+      "name": "阶调标定",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/tone/coverage.js` 的 coverage",
+        "查看 `src/tone/confidence.js` 的 confidence",
+        "查看 `src/tone/calibration.js` 的 calibration",
+        "查看 `src/tone/tone.js` 的 calibratedTone"
+      ],
+      "module_ids": [
+        "coverage",
+        "confidence",
+        "calibration",
+        "tone"
+      ],
+      "success": "实测标尺端点和中间阶调可回读",
+      "failure": "不同曝光下用固定黑白反差替代标尺",
+      "verification": "npm run workflow -- calibration"
+    },
+    {
+      "id": "gap",
+      "name": "低对比保留",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/tone/coverage.js` 的 coverage",
+        "查看 `src/tone/confidence.js` 的 confidence",
+        "查看 `src/restore/tone-grid.js` 的 toneGrid",
+        "查看 `src/restore/reconstruct.js` 的 reconstruct",
+        "查看 `src/restore/composite.js` 的 composite"
+      ],
+      "module_ids": [
+        "coverage",
+        "confidence",
+        "tone-grid",
+        "reconstruct",
+        "composite"
+      ],
+      "success": "污损格保留原值并输出缺证",
+      "failure": "把低对比作空白或邻格无条件补齐",
+      "verification": "npm run workflow -- gap"
+    },
+    {
+      "id": "outOfRange",
+      "name": "量程边界",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/tone/calibration.js` 的 calibration",
+        "查看 `src/tone/tone.js` 的 calibratedTone",
+        "查看 `src/tone/confidence.js` 的 confidence",
+        "查看 `src/restore/restore.js` 的 restore"
+      ],
+      "module_ids": [
+        "calibration",
+        "tone",
+        "confidence",
+        "restore"
+      ],
+      "success": "标尺范围外留原值和证据",
+      "failure": "用盲外推超出实测动态范围",
+      "verification": "npm run workflow -- outOfRange"
+    },
+    {
+      "id": "bounds",
+      "name": "不完整边缘",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/grid/phase.js` 的 estimatePhase",
+        "查看 `src/grid/layout.js` 的 gridSettings",
+        "查看 `src/grid/cells.js` 的 samplesOf",
+        "查看 `src/restore/composite.js` 的 composite"
+      ],
+      "module_ids": [
+        "phase",
+        "layout",
+        "cells",
+        "composite"
+      ],
+      "success": "只有完整网格进入标定和复原",
+      "failure": "把扫描外像素算作洁净纸面",
+      "verification": "npm run workflow -- bounds"
+    },
+    {
+      "id": "smoothing",
+      "name": "连续调像素",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/tone/tone.js` 的 calibratedTone",
+        "查看 `src/restore/reconstruct.js` 的 reconstruct",
+        "查看 `src/restore/composite.js` 的 composite",
+        "查看 `src/restore/restore.js` 的 restore"
+      ],
+      "module_ids": [
+        "tone",
+        "reconstruct",
+        "composite",
+        "restore"
+      ],
+      "success": "可靠网格之间由阶调重建连续值",
+      "failure": "最近邻硬方格留在成品",
+      "verification": "npm run workflow -- smoothing"
+    },
+    {
+      "id": "exports",
+      "name": "成果回读",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/restore/restore.js` 的 restore",
+        "查看 `src/image/pgm.js` 的 readPgm",
+        "查看 `src/restore/export.js` 的 restoredPgm",
+        "查看 `src/restore/profile.js` 的 cellEvidence"
+      ],
+      "module_ids": [
+        "restore",
+        "pgm",
+        "export",
+        "profile"
+      ],
+      "success": "复原图、掩膜及 CSV 共享源图行列",
+      "failure": "转置画面或颠倒掩膜方向",
+      "verification": "npm run workflow -- exports"
+    },
+    {
+      "id": "pgmWhitespace",
+      "name": "PGM 栅格边界",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/image/scan.js` 的 scan",
+        "查看 `src/image/shape.js` 的 imageShape",
+        "查看 `src/image/pgm.js` 的 readPgm",
+        "查看 `src/restore/export.js` 的 restoredPgm"
+      ],
+      "module_ids": [
+        "scan",
+        "shape",
+        "pgm",
+        "export"
+      ],
+      "success": "头部之后的合法换行字节保留",
+      "failure": "把首个像素误认为分隔空白",
+      "verification": "npm run workflow -- pgmWhitespace"
+    },
+    {
+      "id": "rejects",
+      "name": "不确定性拒绝",
+      "entry": "页面的当前输入或内置示例，经同一生产入口复核",
+      "steps": [
+        "查看 `src/grid/grid-score.js` 的 phaseScores",
+        "查看 `src/grid/phase.js` 的 estimatePhase",
+        "查看 `src/tone/calibration.js` 的 calibration",
+        "查看 `src/restore/restore.js` 的 restore"
+      ],
+      "module_ids": [
+        "grid-score",
+        "phase",
+        "calibration",
+        "restore"
+      ],
+      "success": "无唯一相位或标尺反序时拒绝",
+      "failure": "默认原点或依输入顺序猜测标尺",
+      "verification": "npm run workflow -- rejects"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "policy_rules",
+      "time_semantics",
+      "state_machine",
+      "ranking_reorder",
+      "snapshot_consistency",
+      "resource_lifecycle",
+      "error_propagation",
+      "capacity",
+      "lineage",
+      "export_freeze"
+    ]
+  }
+}

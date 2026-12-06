@@ -1,0 +1,53 @@
+{
+  "language": "JavaScript (ES Modules)",
+  "runtime": "Node.js 22+ and a modern browser",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "start_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "phase",
+      "command": "npm run workflow -- phase"
+    },
+    {
+      "workflow_id": "coverage",
+      "command": "npm run workflow -- coverage"
+    },
+    {
+      "workflow_id": "calibration",
+      "command": "npm run workflow -- calibration"
+    },
+    {
+      "workflow_id": "gap",
+      "command": "npm run workflow -- gap"
+    },
+    {
+      "workflow_id": "outOfRange",
+      "command": "npm run workflow -- outOfRange"
+    },
+    {
+      "workflow_id": "bounds",
+      "command": "npm run workflow -- bounds"
+    },
+    {
+      "workflow_id": "smoothing",
+      "command": "npm run workflow -- smoothing"
+    },
+    {
+      "workflow_id": "exports",
+      "command": "npm run workflow -- exports"
+    },
+    {
+      "workflow_id": "pgmWhitespace",
+      "command": "npm run workflow -- pgmWhitespace"
+    },
+    {
+      "workflow_id": "rejects",
+      "command": "npm run workflow -- rejects"
+    }
+  ]
+}
